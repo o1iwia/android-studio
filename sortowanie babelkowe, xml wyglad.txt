@@ -1,0 +1,98 @@
+import java.util.Scanner;
+
+ class SortowanieBabelkowe {
+    private int[] liczby = new int[10];
+    public void wczytaj(){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Podaj 10 liczb");
+
+        for(int i =0;i<liczby.length;i++){
+            System.out.println("Liczba "+(i+1)+": ");
+            liczby[i] = sc.nextInt();
+        }
+    }
+    public void sortowanieMalejace() {
+            for(int i = 0; i< liczby.length - 1; i++) {
+                for(int j = 0; j< liczby.length- i - 1; j++) {
+                    if(liczby[j]<liczby[j+1]) {
+                        int wynik = liczby[j];
+                        liczby[j] = liczby[j+1];
+                        liczby[j+1] = wynik;
+                    }
+            }
+    }
+}
+public void wyswietlTab(){
+    System.out.println("tablica posortowana malejaco: ");
+    for(int liczba:liczby){
+        System.out.println(liczba+" ");
+    }
+}}
+public class Main {
+    public static void main(String[] args) {
+        SortowanieBabelkowe obiekt = new SortowanieBabelkowe();
+        obiekt.wczytaj();
+        obiekt.sortowanieMalejace();
+        obiekt.wyswietlTab();
+    }
+}
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="24dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/tytul"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sortowanie liczb"
+        android:textSize="30sp"
+        android:layout_marginTop="20dp" />
+    <TextView
+        android:id="@+id/podaj"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Podaj 10 liczb całkowitych"
+        android:textSize="17sp"
+        android:layout_marginTop="10dp" />
+    <EditText
+        android:id="@+id/liczby"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:hint="np.5,18,3,88"
+        android:inputType="textPersonName" />
+    <Button
+        android:id="@+id/przyciskSortuj"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:text="Sortuj" />
+    <Button
+        android:id="@+id/przyciskWyczysc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:text="Wyczyść" />
+    <TextView
+        android:id="@+id/wynik"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Wyniki sortowania: "
+        android:textSize="17sp"
+        android:layout_marginTop="10dp" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="17sp"
+        android:layout_marginTop="10dp"
+        android:id="@+id/bledy"/>
+
+
+</LinearLayout>
